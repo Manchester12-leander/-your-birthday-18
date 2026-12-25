@@ -165,21 +165,40 @@ const CONFIG = {
   ],
 
   GIFT: {
-    title: "your gift",
-    text: "【还没想好】",
-    image: "puzzle-photo.jpg"
+    title: "吉蛙挂件",
+    text: "一只吉蛙送给你，愿它陪你带着好运迎接高考！",
+    image: "frog-charm.svg"
   },
 
   LETTER: {
-    title: "to XXX，给你的手写信",
-    text: "【还没写】"
+    title: "写给十八岁的你",
+    text: "生日快乐，祝你成人快乐！\n\n高考加油，愿你保持自己的节奏，考出满意的成绩。以后也要一直开心，去做自己喜欢的事！"
   },
 
   PHOTOS: [
-    // 示例：{src:"captcha-1.jpg", caption:"照片说明"}
-    {src:"captcha-1.jpg", caption:"【照片说明】"},
-    {src:"captcha-2.jpg", caption:"【照片说明】"},
-    {src:"captcha-3.jpg", caption:"【照片说明】"}
+  {src:"memory-01.jpg", caption:"回忆 01"},
+  {src:"memory-02.jpg", caption:"回忆 02"},
+  {src:"memory-03.jpg", caption:"回忆 03"},
+  {src:"memory-04.jpg", caption:"回忆 04"},
+  {src:"memory-05.jpg", caption:"回忆 05"},
+  {src:"memory-06.jpg", caption:"回忆 06"},
+  {src:"memory-07.jpg", caption:"回忆 07"},
+  {src:"memory-08.jpg", caption:"回忆 08"},
+  {src:"memory-09.jpg", caption:"回忆 09"},
+  {src:"memory-10.jpg", caption:"回忆 10"},
+  {src:"memory-11.jpg", caption:"回忆 11"},
+  {src:"memory-12.jpg", caption:"回忆 12"},
+  {src:"memory-13.jpg", caption:"回忆 13"},
+  {src:"memory-14.jpg", caption:"回忆 14"},
+  {src:"memory-15.jpg", caption:"回忆 15"},
+  {src:"memory-16.jpg", caption:"回忆 16"},
+  {src:"memory-17.jpg", caption:"回忆 17"},
+  {src:"memory-18.jpg", caption:"回忆 18"},
+  {src:"memory-19.jpg", caption:"回忆 19"},
+  {src:"memory-20.jpg", caption:"回忆 20"},
+  {src:"memory-21.jpg", caption:"回忆 21"},
+  {src:"memory-22.jpg", caption:"回忆 22"},
+  {src:"memory-23.jpg", caption:"回忆 23"}
   ]
 };
 </script>
@@ -259,7 +278,7 @@ const CONFIG = {
     </div>
     <div class="index-heading"><h2>三份留给你的纪念</h2><span>Choose a keepsake</span></div>
     <div class="envelopes">
-      <button class="env" data-open="gift"><span class="chapter-no">01</span><span class="symbol">✧</span><span><h3>一份礼物</h3><p>按这里打开礼物页</p></span><span class="open-mark">开启 ↗</span></button>
+      <button class="env" data-open="gift"><span class="chapter-no">01</span><span class="symbol">✧</span><span><h3>吉蛙挂件</h3><p>按这里打开礼物页</p></span><span class="open-mark">开启 ↗</span></button>
       <button class="env" data-open="letter"><span class="chapter-no">02</span><span class="symbol">✉</span><span><h3>一封信</h3><p>有些话，想认真告诉你</p></span><span class="open-mark">OPEN ↗</span></button>
       <button class="env" data-open="photos"><span class="chapter-no">03</span><span class="symbol">⌑</span><span><h3>一些照片</h3><p>把值得记住的瞬间收藏起来</p></span><span class="open-mark">OPEN ↗</span></button>
     </div>
@@ -403,7 +422,7 @@ function openContent(which){
    const reveal=document.createElement("div");reveal.className="gift-reveal hidden";
    const p=document.createElement("p");p.className="muted";p.textContent=CONFIG.GIFT.text;reveal.appendChild(p);
    const img=document.createElement("img");img.className="gift-image";img.src=CONFIG.GIFT.image;img.onerror=()=>img.remove();reveal.appendChild(img);
-   const ph=document.createElement("div");ph.className="placeholder";ph.textContent="礼物内容预留区：替换 CONFIG.GIFT 中的文字和图片即可。";reveal.appendChild(ph);
+   const ph=document.createElement("div");ph.className="placeholder";ph.textContent="给你的吉蛙挂件，祝你一路好运！";reveal.appendChild(ph);
    const btn=document.createElement("button");btn.type="button";btn.className="btn gift-open";btn.textContent="按这里拆开礼物  ✦";body.appendChild(btn);
    btn.onclick=()=>{btn.disabled=true;btn.textContent="小兔正在拆礼物… 3";let n=3;const timer=window.setInterval(()=>{n--;if(n>0){btn.textContent=`小兔正在拆礼物… ${n}`}else{window.clearInterval(timer);btn.remove();intro.textContent="拆开啦，生日快乐！";reveal.classList.remove("hidden");reveal.classList.add("gift-unfold")}},520)};
    body.appendChild(reveal);
@@ -415,7 +434,7 @@ function openContent(which){
    const gallery=document.createElement("div");gallery.className="gallery";
    CONFIG.PHOTOS.forEach(item=>{const wrap=document.createElement("div");const img=document.createElement("img");img.src=item.src;img.alt=item.caption||"回忆照片";img.onerror=()=>wrap.remove();img.onclick=()=>{$("#lightboxImg").src=item.src;$("#lightbox").style.display="flex"};wrap.appendChild(img);if(item.caption){const cap=document.createElement("p");cap.className="muted";cap.style.fontSize="12px";cap.textContent=item.caption;wrap.appendChild(cap)}gallery.appendChild(wrap)});
    body.appendChild(gallery);
-   const ph=document.createElement("p");ph.className="muted";ph.textContent="照片路径和说明可在 CONFIG.PHOTOS 中继续添加。";body.appendChild(ph);
+   const ph=document.createElement("p");ph.className="muted";ph.textContent="这些瞬间，值得一直珍藏。";body.appendChild(ph);
  }
  show("content");
 }

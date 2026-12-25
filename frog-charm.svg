@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 360">
+<defs><linearGradient id="g" x2="0.8" y2="1"><stop stop-color="#c4e778"/><stop offset="1" stop-color="#65a83f"/></linearGradient></defs>
+<rect width="320" height="360" rx="24" fill="#eee5cc"/>
+<circle cx="160" cy="40" r="24" fill="none" stroke="#b29350" stroke-width="9"/>
+<path d="M160 64v35" stroke="#b29350" stroke-width="8"/>
+<g stroke="#416329" stroke-width="4" fill="url(#g)">
+<ellipse cx="90" cy="260" rx="39" ry="23"/><ellipse cx="230" cy="260" rx="39" ry="23"/>
+<ellipse cx="160" cy="218" rx="88" ry="73"/>
+<circle cx="110" cy="139" r="31"/><circle cx="210" cy="139" r="31"/>
+<ellipse cx="160" cy="176" rx="91" ry="57"/></g>
+<g fill="#fff9e7"><circle cx="110" cy="139" r="20"/><circle cx="210" cy="139" r="20"/><ellipse cx="160" cy="238" rx="48" ry="42"/></g>
+<g fill="#273426"><circle cx="114" cy="140" r="10"/><circle cx="206" cy="140" r="10"/></g>
+<path d="M115 181q45 44 90 0" fill="none" stroke="#416329" stroke-width="5" stroke-linecap="round"/>
+<g fill="#ef9b86"><ellipse cx="91" cy="177" rx="12" ry="7"/><ellipse cx="229" cy="177" rx="12" ry="7"/></g>
+<rect x="137" y="259" width="46" height="48" rx="5" fill="#b94335" stroke="#d3ad58" stroke-width="3"/>
+<text x="160" y="291" text-anchor="middle" font-size="26" fill="#ffe5a0">吉</text>
+<text x="160" y="338" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#58673e">吉蛙 · 好运常伴</text></svg>
