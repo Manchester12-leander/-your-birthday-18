@@ -122,6 +122,7 @@ button{touch-action:manipulation}.btn,.env,.tile{min-height:44px}.screen{padding
 .cover-day{font:13px/1.7 Georgia,"Songti SC",serif;letter-spacing:.09em;color:#ad7f75;margin:17px 0 -12px}.cover-day:first-letter{color:#b08e59}
 @media(max-width:760px){.cover-day{margin:12px 0 -9px;font-size:12px}}
 </style>
+<style>#puzzleBoard,#puzzleBoard .piece{ -webkit-touch-callout:none; -webkit-user-select:none; user-select:none; touch-action:none; } </style>
 </head>
 <body>
 <div class="xmas-garland" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
@@ -319,6 +320,7 @@ function makePuzzle(){
     const el=document.createElement("div");el.className="piece";el.draggable=true;el.dataset.pos=pos;el.dataset.part=part;
     el.style.backgroundImage=`url("${CONFIG.PUZZLE_IMAGE}")`;el.style.backgroundPosition=`${(part%3)*50}% ${Math.floor(part/3)*50}%`;
     el.style.touchAction="none";
+    el.addEventListener("contextmenu",e=>e.preventDefault());
     el.addEventListener("click",()=>{if(el.dataset.skipClick){delete el.dataset.skipClick;return}selectPiece(Number(el.dataset.pos))});
     let touchStart=null;
     el.addEventListener("pointerdown",e=>{
