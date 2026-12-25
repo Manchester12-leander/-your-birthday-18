@@ -226,7 +226,7 @@ const CONFIG = {
   <div class="card challenge center">
     <div class="progress"><span class="done"></span><span class="done"></span><span></span></div>
     <div class="eyebrow">VERIFICATION 02 / 02</div><h2 class="title" style="font-size:34px">拼回这张照片</h2>
-    <p class="muted">拖动拼图块，让照片恢复完整。</p>
+    <p class="muted">拖动拼图块，或依次点击两块交换，让照片恢复完整。</p>
     <div id="puzzleBoard" class="puzzle-board"></div>
     <button class="btn ghost" id="shuffleBtn">重新打乱</button>
     <p id="puzzleStatus" class="muted" style="font-size:13px;min-height:20px"></p>
@@ -310,23 +310,58 @@ $("#captchaBtn").onclick=()=>{
   if(a.length===b.length&&a.every((v,i)=>v===b[i])){makePuzzle();show("puzzle")}else toast("选择不正确，请再试一次。");
 };
 
-let order=[],dragFrom=null;
+let order=[],dragFrom=null,chosen=null;
 function makePuzzle(){
-  const board=$("#puzzleBoard");board.innerHTML="";order=[0,1,2,3,4,5,6,7,8];
+  const board=$("#puzzleBoard");chosen=null;dragFrom=null;board.innerHTML="";order=[0,1,2,3,4,5,6,7,8];
   for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}
   if(order.every((v,i)=>v===i))[order[0],order[1]]=[order[1],order[0]];
   order.forEach((part,pos)=>{
     const el=document.createElement("div");el.className="piece";el.draggable=true;el.dataset.pos=pos;el.dataset.part=part;
     el.style.backgroundImage=`url("${CONFIG.PUZZLE_IMAGE}")`;el.style.backgroundPosition=`${(part%3)*50}% ${Math.floor(part/3)*50}%`;
+    el.style.touchAction="none";
+    el.addEventListener("click",()=>{if(el.dataset.skipClick){delete el.dataset.skipClick;return}selectPiece(Number(el.dataset.pos))});
+    let touchStart=null;
+    el.addEventListener("pointerdown",e=>{
+      if(e.pointerType!=="touch" && e.pointerType!=="pen")return;
+      touchStart={x:e.clientX,y:e.clientY};
+      el.setPointerCapture(e.pointerId);
+    });
+    el.addEventListener("pointerup",e=>{
+      if(!touchStart)return;
+      const moved=Math.hypot(e.clientX-touchStart.x,e.clientY-touchStart.y)>12;
+      touchStart=null;
+      if(moved){
+        const target=document.elementFromPoint(e.clientX,e.clientY)?.closest(".piece");
+        if(target && target.parentElement===board)swapPieces(Number(el.dataset.pos),Number(target.dataset.pos));
+        el.dataset.skipClick="1";
+        setTimeout(()=>delete el.dataset.skipClick,400);
+      }
+    });
+    el.addEventListener("pointercancel",()=>{touchStart=null});
     el.addEventListener("dragstart",()=>{dragFrom=Number(el.dataset.pos);el.classList.add("dragging")});
     el.addEventListener("dragend",()=>el.classList.remove("dragging"));
     el.addEventListener("dragover",e=>{e.preventDefault();el.classList.add("over")});
     el.addEventListener("dragleave",()=>el.classList.remove("over"));
-    el.addEventListener("drop",e=>{e.preventDefault();el.classList.remove("over");const to=Number(el.dataset.pos);if(dragFrom!==null){[order[dragFrom],order[to]]=[order[to],order[dragFrom]];renderPuzzle();checkPuzzle()}});
+    el.addEventListener("drop",e=>{e.preventDefault();el.classList.remove("over");const to=Number(el.dataset.pos);if(dragFrom!==null){swapPieces(dragFrom,to);dragFrom=null}});
     board.appendChild(el);
   });
   $("#puzzleStatus").textContent="";
   const test=new Image();test.onerror=()=>{$("#puzzleStatus").textContent="请先把拼图照片放入 assets 文件夹，并命名为 puzzle-photo.jpg。"};test.src=CONFIG.PUZZLE_IMAGE;
+}
+function swapPieces(a,b){
+  if(a!==b)[order[a],order[b]]=[order[b],order[a]];
+  chosen=null;
+  document.querySelectorAll("#puzzleBoard .piece").forEach(el=>el.classList.remove("over"));
+  renderPuzzle();checkPuzzle();
+}
+function selectPiece(pos){
+  if(chosen===null){
+    chosen=pos;
+    document.querySelectorAll("#puzzleBoard .piece")[pos].classList.add("over");
+  }else if(chosen===pos){
+    chosen=null;
+    document.querySelectorAll("#puzzleBoard .piece")[pos].classList.remove("over");
+  }else swapPieces(chosen,pos);
 }
 function renderPuzzle(){
   [...$("#puzzleBoard").children].forEach((el,pos)=>{const part=order[pos];el.dataset.part=part;el.style.backgroundPosition=`${(part%3)*50}% ${Math.floor(part/3)*50}%`});
