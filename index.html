@@ -136,7 +136,7 @@ button{touch-action:manipulation}.btn,.env,.tile{min-height:44px}.screen{padding
 3) PUZZLE_IMAGE：拼图图片路径
 4) QUIZ：朋友答题题目与答案
 5) GIFT / LETTER / PHOTOS：礼物、信件、相册内容
-图片放入本文件旁边的 assets 文件夹，再填写相对路径，例如 assets/photo1.jpg。
+图片放入本文件旁边的 assets 文件夹，再填写相对路径，例如 photo1.jpg。
 =========================================================
 -->
 <script>
@@ -146,15 +146,15 @@ const CONFIG = {
   CAPTCHA: {
     prompt: "哪张里面有wwq",
     images: [
-      "assets/captcha-1.jpg","assets/captcha-2.jpg","assets/captcha-3.jpg",
-      "assets/captcha-4.jpg","assets/captcha-5.jpg","assets/captcha-6.jpg",
-      "assets/captcha-7.jpg","assets/captcha-8.jpg","assets/captcha-9.jpg"
+      "captcha-1.jpg","captcha-2.jpg","captcha-3.jpg",
+      "captcha-4.jpg","captcha-5.jpg","captcha-6.jpg",
+      "captcha-7.jpg","captcha-8.jpg","captcha-9.jpg"
     ],
     // 正确图片编号：从1开始。例如 [2,5,8
     correct: [1,3,8,9]
   },
 
-  PUZZLE_IMAGE: "assets/puzzle-photo.jpg",
+  PUZZLE_IMAGE: "puzzle-photo.jpg",
 
   // 把题目和答案替换成自己的内容。答案不区分大小写，支持多个答案写法。
   QUIZ: [
@@ -166,7 +166,7 @@ const CONFIG = {
   GIFT: {
     title: "your gift",
     text: "【还没想好】",
-    image: "assets/gift.jpg"
+    image: "puzzle-photo.jpg"
   },
 
   LETTER: {
@@ -175,10 +175,10 @@ const CONFIG = {
   },
 
   PHOTOS: [
-    // 示例：{src:"assets/photo1.jpg", caption:"照片说明"}
-    {src:"assets/photo1.jpg", caption:"【照片说明】"},
-    {src:"assets/photo2.jpg", caption:"【照片说明】"},
-    {src:"assets/photo3.jpg", caption:"【照片说明】"}
+    // 示例：{src:"captcha-1.jpg", caption:"照片说明"}
+    {src:"captcha-1.jpg", caption:"【照片说明】"},
+    {src:"captcha-2.jpg", caption:"【照片说明】"},
+    {src:"captcha-3.jpg", caption:"【照片说明】"}
   ]
 };
 </script>
